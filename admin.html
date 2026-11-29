@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Admin</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<div id="login" class="login hide"><form class="card" id="lf">
+  <h3 style="margin-bottom:4px">Masuk Admin</h3><p style="color:#6b7280;margin-bottom:16px" id="lnote"></p>
+  <label class="f">Email<input name="e" type="email" autocomplete="username"></label>
+  <label class="f">Kata sandi<input name="p" type="password" autocomplete="current-password"></label>
+  <p id="lerr" style="color:#dc2626;margin-bottom:10px"></p>
+  <button class="btn p" style="width:100%">Masuk</button></form></div>
+
+<div id="app" class="shell hide">
+<aside>
+  <div class="logo"><i>MC</i><span>Dashboard</span></div>
+  <div class="who">Login sebagai:<b id="wb"></b><span id="wt"></span></div>
+  <nav class="nav"><small>MENU UTAMA</small>
+    <a href="#dashboard" data-v="dashboard">Dashboard</a>
+    <a href="#booking" data-v="booking">Daftar Booking</a>
+    <a href="#kalender" data-v="kalender">Jadwal Event</a>
+    <a href="#paket" data-v="paket">Paket & Pendapatan</a>
+    <small style="margin-top:18px">LAINNYA</small>
+    <a href="index.html" target="_blank">Lihat Form Pelanggan</a>
+    <a href="#" class="out" id="out">Keluar (Logout)</a></nav>
+</aside>
+<main>
+  <div class="banner"><div><h1 id="bn"></h1><p id="bt"></p></div>
+    <div class="live"><b>LIVE</b><span id="upd"></span><button id="rf" title="Muat ulang" aria-label="Muat ulang">&#x21bb;</button></div></div>
+  <div id="demo" class="note hide">Mode demo: data hanya tersimpan di browser ini. Isi supabaseUrl dan supabaseKey di config.js agar pesanan pelanggan masuk ke sini.</div>
+
+  <section id="v-dashboard">
+    <div class="grid4">
+      <div class="card stat"><span>Total Booking</span><strong id="s1"></strong><em>Pesanan masuk (tidak termasuk batal)</em></div>
+      <div class="card stat"><span>Total Transaksi</span><strong id="s2"></strong><em id="s2b"></em></div>
+      <div class="card stat"><span>Sisa Tagihan</span><strong id="s3"></strong><em>Belum dibayar pelanggan</em></div>
+      <div class="card stat"><span>Event Mendatang</span><strong id="s4"></strong><em id="s4b"></em></div>
+    </div>
+    <div class="cols">
+      <div class="card"><div class="head"><h3>Booking Terbaru</h3><a class="btn" href="#booking">Lihat Semua</a></div><div id="recent"></div></div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card"><div class="head"><h3>Event Terdekat</h3><a class="btn" href="#kalender">Jadwal</a></div><div id="soon"></div></div>
+        <div class="card"><div class="head"><h3>Paket Terlaris</h3></div><div id="pkmini"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-booking" class="hide"><div class="card">
+    <div class="head"><h3>Daftar Booking</h3><button class="btn" id="csv">Unduh CSV</button></div>
+    <div class="tools" style="margin-top:14px"><input id="q" placeholder="Cari nama, lokasi, kota, instansi..." aria-label="Cari">
+      <select id="fs"><option value="">Semua status</option></select><select id="fp"><option value="">Semua paket</option></select></div>
+    <div class="tw"><table><thead><tr><th>Pelanggan</th><th>Acara</th><th>Lokasi</th><th>Paket</th><th>Transaksi</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div></section>
+
+  <section id="v-kalender" class="hide"><div class="card"><div class="head"><h3>Jadwal Event</h3></div><div id="cal"></div></div></section>
+  <section id="v-paket" class="hide"><div class="grid4" style="grid-template-columns:repeat(3,1fr)" id="pk"></div>
+    <div class="card"><div class="head"><h3>Pendapatan per Bulan</h3></div><div id="mon"></div></div></section>
+</main></div>
+
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="db.js"></script>
+<script>
+const C=APP_CONFIG,$=s=>document.querySelector(s),STATUS=['Baru','Dikonfirmasi','DP Dibayar','Lunas','Selesai','Dibatalkan'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+const tgl=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
+const badge=s=>`<span class="b ${esc(s).replace(/\s/g,'').toLowerCase()}">${esc(s)}</span>`;
+const wa=n=>'https://wa.me/'+String(n||'').replace(/\D/g,'').replace(/^0/,'62');
+let rows=[];
+
+$('#wb').textContent=C.brand;$('#wt').textContent=C.tagline;$('#bn').textContent=C.brand.toUpperCase();$('#bt').textContent='Dashboard booking · '+C.tagline;
+$('#fs').innerHTML+=STATUS.map(s=>`<option>${s}</option>`).join('');
+$('#fp').innerHTML+=C.packages.map(p=>`<option>${esc(p.name)}</option>`).join('');
+$('#lnote').textContent=DB.demo?'Mode demo: isi email dan sandi apa saja.':'Gunakan akun admin dari Supabase.';
+if(DB.demo)$('#demo').classList.remove('hide');
+
+async function boot(){
+  if(await DB.hasSession()){$('#login').classList.add('hide');$('#app').classList.remove('hide');route();await load();}
+  else{$('#app').classList.add('hide');$('#login').classList.remove('hide');}
+}
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+  try{await DB.login(f.e.value,f.p.value);boot()}catch(x){$('#lerr').textContent='Email atau sandi salah.'}});
+$('#out').onclick=async e=>{e.preventDefault();await DB.logout();boot()};
+$('#rf').onclick=load;setInterval(()=>{if(!$('#app').classList.contains('hide'))load()},30000);
+
+function route(){const v=(location.hash||'#dashboard').slice(1);
+  ['dashboard','booking','kalender','paket'].forEach(k=>{$('#v-'+k).classList.toggle('hide',k!==v);});
+  document.querySelectorAll('.nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
+addEventListener('hashchange',route);
+
+async function load(){
+  try{rows=await DB.list();}catch(e){console.error(e);return}
+  $('#upd').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  render();
+}
+function render(){
+  const act=rows.filter(r=>r.status!=='Dibatalkan'),total=act.reduce((a,r)=>a+ +r.harga||0,0),paid=act.reduce((a,r)=>a+ +r.dp||0,0);
+  const today=new Date().toLocaleDateString('sv-SE');
+  const up=act.filter(r=>r.tanggal_event>=today&&r.status!=='Selesai').sort((a,b)=>a.tanggal_event.localeCompare(b.tanggal_event));
+  $('#s1').textContent=act.length;$('#s2').textContent=rp(total);$('#s2b').textContent='Sudah masuk '+rp(paid);
+  $('#s3').textContent=rp(total-paid);$('#s4').textContent=up.length;
+  $('#s4b').textContent=up[0]?'Terdekat: '+tgl(up[0].tanggal_event):'Belum ada jadwal';
+  const item=(r,right)=>`<div class="item"><div class="av">${esc((r.nama||'?')[0].toUpperCase())}</div><div class="t"><b>${esc(r.nama)}</b><small>${esc(r.jenis_event)} · ${esc(r.kota)} · ${tgl(r.tanggal_event)}</small></div>${right}</div>`;
+  $('#recent').innerHTML=rows.slice(0,5).map(r=>item(r,badge(r.status)+' <span class="b">'+rp(r.harga)+'</span>')).join('')||'<p class="empty">Belum ada booking. Bagikan link form ke pelanggan.</p>';
+  $('#soon').innerHTML=up.slice(0,4).map(r=>`<div class="item"><div class="t"><b>${tgl(r.tanggal_event)} · ${esc(r.waktu)}</b><small>${esc(r.lokasi)}, ${esc(r.kota)}<br>${esc(r.nama)}</small></div></div>`).join('')||'<p class="empty">Tidak ada event mendatang.</p>';
+  const pc=C.packages.map(p=>({...p,n:act.filter(r=>r.paket===p.name).length,sum:act.filter(r=>r.paket===p.name).reduce((a,r)=>a+ +r.harga||0,0)}));
+  const mx=Math.max(1,...pc.map(p=>p.n));
+  $('#pkmini').innerHTML=pc.map(p=>`<div style="margin:10px 0"><b>${esc(p.name)}</b> <small style="color:#6b7280">· ${p.n} booking</small><div class="bar"><i style="width:${p.n/mx*100}%"></i></div></div>`).join('');
+  $('#pk').innerHTML=pc.map(p=>`<div class="card stat"><span>${esc(p.name)} · ${rp(p.price)}</span><strong>${p.n} booking</strong><em>Total ${rp(p.sum)}</em></div>`).join('');
+  const mo={};act.forEach(r=>{const k=(r.tanggal_event||'').slice(0,7);if(k)mo[k]=(mo[k]||0)+(+r.harga||0)});
+  const ks=Object.keys(mo).sort(),mm=Math.max(1,...ks.map(k=>mo[k]));
+  $('#mon').innerHTML=ks.map(k=>`<div style="margin:12px 0"><b>${new Date(k+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b> <small style="color:#6b7280">· ${rp(mo[k])}</small><div class="bar"><i style="width:${mo[k]/mm*100}%"></i></div></div>`).join('')||'<p class="empty">Belum ada data.</p>';
+  $('#cal').innerHTML=[...act].sort((a,b)=>a.tanggal_event.localeCompare(b.tanggal_event)).map(r=>item(r,badge(r.status)+' <button class="btn" data-id="'+esc(r.id)+'">Detail</button>')).join('')||'<p class="empty">Belum ada jadwal.</p>';
+  table();
+}
+function table(){
+  const q=$('#q').value.toLowerCase(),fs=$('#fs').value,fp=$('#fp').value;
+  const l=rows.filter(r=>(!fs||r.status===fs)&&(!fp||r.paket===fp)&&[r.nama,r.lokasi,r.kota,r.instansi,r.jenis_event].join(' ').toLowerCase().includes(q));
+  $('#tb').innerHTML=l.map(r=>`<tr><td><b>${esc(r.nama)}</b><small>${esc(r.instansi)||esc(r.whatsapp)}</small></td>
+  <td>${esc(r.jenis_event)}<small>${tgl(r.tanggal_event)} · ${esc(r.waktu)}</small></td><td>${esc(r.lokasi)}<small>${esc(r.kota)}</small></td>
+  <td>${esc(r.paket)}</td><td><b>${rp(r.harga)}</b><small>Dibayar ${rp(r.dp)}</small></td><td>${badge(r.status)}</td>
+  <td><button class="btn" data-id="${esc(r.id)}">Detail</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data yang cocok.</td></tr>';
+}
+['q','fs','fp'].forEach(i=>$('#'+i).addEventListener('input',table));
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)});
+
+function openDlg(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  $('#dlg').innerHTML=`<h3>${esc(r.nama)} ${badge(r.status)}</h3><dl class="kv">
+  <dt>WhatsApp</dt><dd>${esc(r.whatsapp)}</dd><dt>Email</dt><dd>${esc(r.email)||'-'}</dd><dt>Instansi</dt><dd>${esc(r.instansi)||'-'}</dd>
+  <dt>Acara</dt><dd>${esc(r.jenis_event)} · ${esc(r.jumlah_tamu)||'-'} tamu</dd><dt>Waktu</dt><dd>${tgl(r.tanggal_event)}, ${esc(r.waktu)}</dd>
+  <dt>Lokasi</dt><dd>${esc(r.lokasi)}, ${esc(r.kota)}</dd><dt>Paket</dt><dd>${esc(r.paket)} · ${rp(r.harga)}</dd><dt>Catatan</dt><dd>${esc(r.catatan)||'-'}</dd></dl>
+  <div class="row2"><label class="f">Status<select id="ds">${STATUS.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></label>
+  <label class="f">Sudah dibayar (Rp)<input id="dd" type="number" min="0" value="${+r.dp||0}"></label></div>
+  <label class="f">Catatan internal<textarea id="dn" rows="2">${esc(r.catatan_admin)}</textarea></label>
+  <div class="acts"><button class="btn d" id="del">Hapus</button><a class="btn" target="_blank" rel="noopener" href="${wa(r.whatsapp)}">WhatsApp</a>
+  <button class="btn" id="cl">Tutup</button><button class="btn p" id="sv">Simpan</button></div>`;
+  $('#dlg').showModal();
+  $('#cl').onclick=()=>$('#dlg').close();
+  $('#sv').onclick=async()=>{await DB.update(id,{status:$('#ds').value,dp:+$('#dd').value||0,catatan_admin:$('#dn').value});$('#dlg').close();load()};
+  $('#del').onclick=async()=>{if(confirm('Hapus booking ini secara permanen?')){await DB.remove(id);$('#dlg').close();load()}};
+}
+$('#csv').onclick=()=>{
+  const h=['nama','whatsapp','email','instansi','jenis_event','tanggal_event','waktu','lokasi','kota','jumlah_tamu','paket','harga','dp','status','catatan'];
+  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const t=[h.join(',')].concat(rows.map(r=>h.map(k=>c(r[k])).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='booking.csv';a.click();
+};
+boot();
+</script></body></html>

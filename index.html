@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking MC & Public Speaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="hero"><h1 id="brand"></h1><p id="tag"></p></header>
+<div class="wrap"><div class="card">
+<form id="f">
+  <h3 style="margin-bottom:12px">Pilih paket</h3>
+  <div class="pk" id="pk"></div>
+  <h3 style="margin:8px 0 12px">Data pemesan</h3>
+  <div class="row2">
+    <label class="f">Nama lengkap<input name="nama" required></label>
+    <label class="f">Nomor WhatsApp<input name="whatsapp" type="tel" required placeholder="08xxxxxxxxxx"></label>
+    <label class="f">Email<input name="email" type="email"></label>
+    <label class="f">Instansi / organisasi (jika ada)<input name="instansi"></label>
+  </div>
+  <h3 style="margin:8px 0 12px">Detail acara</h3>
+  <div class="row2">
+    <label class="f">Jenis acara<select name="jenis_event" id="je" required></select></label>
+    <label class="f">Jumlah tamu (perkiraan)<input name="jumlah_tamu" type="number" min="1"></label>
+    <label class="f">Tanggal acara<input name="tanggal_event" id="tgl" type="date" required></label>
+    <label class="f">Jam mulai<input name="waktu" type="time" required></label>
+    <label class="f">Nama tempat / venue<input name="lokasi" required></label>
+    <label class="f">Kota<input name="kota" required></label>
+  </div>
+  <label class="f">Catatan tambahan (tema, dress code, susunan acara)<textarea name="catatan" rows="3"></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <p id="err" style="color:#dc2626;margin-bottom:10px"></p>
+  <button class="btn p" style="width:100%;padding:13px" id="go">Kirim pesanan</button>
+</form>
+<div id="done" class="ok hide"><h2>Terima kasih, pesanan terkirim</h2>
+<p style="color:#6b7280;margin-bottom:16px">Kami akan menghubungi kamu lewat WhatsApp untuk konfirmasi dan pembayaran DP.</p>
+<a class="btn p" id="wa" target="_blank" rel="noopener">Chat WhatsApp sekarang</a></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="db.js"></script>
+<script>
+const C=APP_CONFIG,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+$('#brand').textContent=C.brand;$('#tag').textContent=C.tagline;
+$('#pk').innerHTML=C.packages.map((p,i)=>`<label><input type="radio" name="paket" value="${esc(p.id)}" ${i==1?'checked':''}><b>${esc(p.name)}</b><strong>${rp(p.price)}</strong><small>${esc(p.desc)}</small></label>`).join('');
+$('#je').innerHTML=C.eventTypes.map(t=>`<option>${esc(t)}</option>`).join('');
+$('#tgl').min=new Date().toLocaleDateString('sv-SE');
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  if(d.website)return; // jebakan spam
+  const p=C.packages.find(x=>x.id===d.paket);
+  const o={nama:d.nama.trim(),whatsapp:d.whatsapp.trim(),email:d.email.trim(),instansi:d.instansi.trim(),jenis_event:d.jenis_event,
+    tanggal_event:d.tanggal_event,waktu:d.waktu,lokasi:d.lokasi.trim(),kota:d.kota.trim(),jumlah_tamu:+d.jumlah_tamu||null,
+    paket:p.name,harga:p.price,dp:0,status:'Baru',catatan:d.catatan.trim()};
+  $('#go').disabled=true;$('#err').textContent='';
+  try{await DB.add(o);
+    const msg=`Halo ${C.brand}, saya ${o.nama}. Saya baru mengisi form booking ${o.paket} untuk acara ${o.jenis_event} tanggal ${o.tanggal_event} di ${o.lokasi}, ${o.kota}.`;
+    $('#wa').href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+    $('#f').classList.add('hide');$('#done').classList.remove('hide');scrollTo(0,0);
+  }catch(x){$('#err').textContent='Gagal mengirim. Coba lagi atau hubungi lewat WhatsApp.';$('#go').disabled=false;console.error(x)}
+});
+</script></body></html>
