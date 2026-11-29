@@ -6,8 +6,8 @@ window.APP_CONFIG = {
   instagram: "@usernamekamu",
 
   // Isi dari Supabase (Project Settings > API). Kosong = mode demo (data hanya di browser ini)
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://wnjcfsenuabhepxpeglr.supabase.co",
+  supabaseKey: "sb_publishable_OwH_FRqcp3THHwA8-VkmZQ_2rCPqjPt",
 
   // 3 paket kamu. Ubah nama, harga, dan isi sesuai paket aslimu
   packages: [
