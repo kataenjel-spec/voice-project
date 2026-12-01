@@ -1,7 +1,7 @@
 // ====== PENGATURAN UTAMA — edit file ini saja untuk mengubah isi web ======
 window.APP_CONFIG = {
   brand: "VOICE  &  PROJECT",                         // nama kamu / brand
-  tagline: "MC & Host Professional",
+  tagline: "MC Wedding Professional",
   whatsapp: "6281234567890",                  // nomor WA tanpa + dan tanpa 0 di depan
   instagram: "@s.enjell28",
 
