@@ -2,12 +2,59 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Booking MC & Public Speaker</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><h1 id="brand"></h1><p id="tag"></p></header>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;overflow:hidden;color:#1e1b4b;padding:40px 20px 44px;background:linear-gradient(180deg,#fff 0%,#dbeafe 55%,#60a5fa 100%)}
+.hero h1,.hero p,.scene{position:relative;z-index:1}.hero p{opacity:.8;color:#3730a3}
+.wrap{margin-top:-30px;position:relative;z-index:2}
+.fl{position:absolute;width:170px;height:170px;animation:spin 45s linear infinite;opacity:.95}
+.fl1{left:-60px;top:-60px}.fl2{right:-75px;top:-65px;width:210px;height:210px;animation-direction:reverse}
+.fl3{left:-45px;bottom:-60px;width:130px;height:130px;animation-duration:30s}.fl4{right:-40px;bottom:-55px;width:120px;height:120px;animation-duration:35s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene{display:block;width:min(340px,88%);margin:8px auto 0}
+.dance{transform-origin:165px 121px;animation:dance 10s ease-in-out infinite}
+.arm{transform-origin:172px 56px;animation:arm 10s ease-in-out infinite}
+.hold{animation:hold 10s step-end infinite}.fly{opacity:0;transform-origin:183px 40px;animation:fly 10s linear infinite}
+@keyframes dance{0%{transform:translate(0,0) rotate(-1.5deg)}7%{transform:translate(6px,-3px) rotate(1.5deg)}14%{transform:translate(12px,0) rotate(-1.5deg)}21%{transform:translate(6px,-3px) rotate(1.5deg)}28%{transform:translate(0,0) rotate(-1.5deg)}35%{transform:translate(-6px,-3px) rotate(1.5deg)}42%{transform:translate(-12px,0) rotate(-1.5deg)}49%{transform:translate(-6px,-3px) rotate(1.5deg)}56%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes arm{0%,56%{transform:rotate(0)}60%{transform:rotate(25deg)}65%{transform:rotate(-100deg)}85%,100%{transform:rotate(0)}}
+@keyframes hold{0%{opacity:1}65.5%{opacity:0}100%{opacity:1}}
+@keyframes fly{0%,65%{opacity:0;transform:translate(0,0)}65.5%{opacity:1}75%{transform:translate(40px,-26px) rotate(200deg)}88%{transform:translate(95px,22px) rotate(420deg)}95%{opacity:1;transform:translate(118px,72px) rotate(540deg)}100%{opacity:0;transform:translate(122px,80px) rotate(560deg)}}
+.pk label em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--blue);margin-top:8px}
+.pk .tag{position:absolute;top:-10px;right:10px;background:#f59e0b;color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px}
+.poster{padding:0;border:0;border-radius:24px;width:min(480px,94vw);max-height:92vh;overflow:hidden}
+.poster[open]{display:flex;flex-direction:column}
+.ph{position:relative;overflow:hidden;color:#fff;padding:28px 26px 24px;background:linear-gradient(135deg,#1e1b4b,#2563eb)}
+.ph .fl{right:-50px;top:-50px;left:auto;width:150px;height:150px;opacity:.5}
+.ph small{opacity:.8}.ph h2{font-size:28px;font-weight:800;margin:4px 0}.ph .pr{font-size:34px;font-weight:800;color:#fcd34d}.ph p{opacity:.9;margin-top:4px}
+.ph .bdg{display:inline-block;background:#f59e0b;font-size:12px;font-weight:800;padding:2px 12px;border-radius:99px;margin-bottom:8px}
+.pb{padding:20px 26px;overflow:auto;flex:1;min-height:0}.pb h4{margin:16px 0 8px;font-size:15px;color:#1e1b4b}.pb h4:first-child{margin-top:0}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.meta div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}.meta b{display:block;color:var(--mut);font-size:12px}
+.pb ul{list-style:none;padding:0}.pb li{padding:5px 0 5px 28px;position:relative}
+.chk li:before{content:"\2713";position:absolute;left:0;color:#16a34a;font-weight:800}.star li:before{content:"\2605";position:absolute;left:0;color:#f59e0b}
+.syr li{font-size:13px;color:var(--mut);padding-left:16px}.syr li:before{content:"\2022";position:absolute;left:4px}
+.pa{display:flex;gap:10px;justify-content:flex-end;padding:14px 26px;border-top:1px solid var(--line)}
+@media(max-width:520px){.fl1{width:120px;height:120px}.fl2{width:140px;height:140px}.meta{grid-template-columns:1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fl" viewBox="-50 -50 100 100"><g fill="#f9a8d4" stroke="#fff" stroke-width="1.2"><ellipse cy="-27" rx="11" ry="21"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(45)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(90)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(135)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(180)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(225)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(270)"/><ellipse cy="-27" rx="11" ry="21" transform="rotate(315)"/></g><circle r="14" fill="#fbcfe8"/><circle r="8" fill="#fbbf24"/></symbol>
+<g id="bq"><path d="M0 0l-5 9" stroke="#16a34a" stroke-width="2.5" fill="none"/><circle cy="-2" r="6" fill="#f472b6"/><circle cx="-2" cy="-3" r="2.5" fill="#fff"/></g></defs></svg>
+<header class="hero">
+<svg class="fl fl1" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg><svg class="fl fl2" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+<svg class="fl fl3" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg><svg class="fl fl4" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+<h1 id="brand"></h1><p id="tag"></p>
+<svg class="scene" viewBox="0 0 340 130" role="img" aria-label="Animasi pasangan pengantin menari lalu melempar buket bunga">
+<rect x="0" y="121" width="340" height="2" fill="#1e1b4b" opacity=".3"/>
+<g fill="#1e1b4b" stroke="#1e1b4b"><g class="dance">
+<circle cx="120" cy="40" r="9" stroke="none"/><path stroke="none" d="M107 52q13-5 26 0l3 38h-32zM110 88h9v33h-9zM121 88h9v33h-9z"/><path d="M133 58l17 8" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="166" cy="42" r="8.5" stroke="none"/><circle cx="166" cy="31" r="5" stroke="none"/><path stroke="none" d="M158 52q8-4 16 0l-3 22h-10zM159 74Q136 100 129 121h74Q196 100 173 74z"/>
+<g class="arm"><path d="M172 56l14 14" stroke-width="5" stroke-linecap="round" fill="none"/><g class="hold" transform="translate(189 73)"><use href="#bq"/></g></g></g>
+<g class="fly"><g transform="translate(183 40)"><use href="#bq"/></g></g></g></svg>
+</header>
 <div class="wrap"><div class="card">
 <form id="f">
-  <h3 style="margin-bottom:12px">Pilih paket</h3>
+  <h3 style="margin-bottom:12px">Pilih paket <small style="font-weight:500;color:#6b7280">(klik untuk lihat detail)</small></h3>
   <div class="pk" id="pk"></div>
+  
   <h3 style="margin:8px 0 12px">Data pemesan</h3>
   <div class="row2">
     <label class="f">Nama lengkap<input name="nama" required></label>
@@ -33,6 +80,7 @@
 <p style="color:#6b7280;margin-bottom:16px">Kami akan menghubungi kamu lewat WhatsApp untuk konfirmasi dan pembayaran DP.</p>
 <a class="btn p" id="wa" target="_blank" rel="noopener">Chat WhatsApp sekarang</a></div>
 </div></div>
+<dialog id="poster" class="poster"><div id="pcont" style="display:flex;flex-direction:column;min-height:0;max-height:92vh"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="db.js"></script>
 <script>
@@ -40,9 +88,23 @@ const C=APP_CONFIG,$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
 $('#brand').textContent=C.brand;$('#tag').textContent=C.tagline;
-$('#pk').innerHTML=C.packages.map((p,i)=>`<label><input type="radio" name="paket" value="${esc(p.id)}" ${i==1?'checked':''}><b>${esc(p.name)}</b><strong>${rp(p.price)}</strong><small>${esc(p.desc)}</small></label>`).join('');
+$('#pk').innerHTML=C.packages.map((p,i)=>`<label data-i="${i}">${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}<input type="radio" name="paket" value="${esc(p.id)}" ${i==1?'checked':''}><b>${esc(p.name)}</b><strong>${rp(p.price)}</strong><small>${esc(p.desc)}</small><em>Lihat detail &rsaquo;</em></label>`).join('');
 $('#je').innerHTML=C.eventTypes.map(t=>`<option>${esc(t)}</option>`).join('');
 $('#tgl').min=new Date().toLocaleDateString('sv-SE');
+function openPoster(p){
+  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#pcont').innerHTML=`<div class="ph"><svg class="fl" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>${p.badge?`<span class="bdg">${esc(p.badge)}</span><br>`:''}<small>${esc(C.brand)} · ${esc(C.tagline)}</small><h2>${esc(p.name)}</h2><div class="pr">${rp(p.price)}</div><p>${esc(p.tagline||p.desc)}</p></div>
+  <div class="pb">${p.durasi||p.cocok?`<div class="meta">${p.durasi?`<div><b>Durasi</b>${esc(p.durasi)}</div>`:''}${p.cocok?`<div><b>Cocok untuk</b>${esc(p.cocok)}</div>`:''}</div>`:''}
+  <h4>Yang kamu dapatkan</h4><ul class="chk">${li(p.isi||[p.desc])}</ul>
+  ${(p.bonus||[]).length?`<h4>Bonus</h4><ul class="star">${li(p.bonus)}</ul>`:''}
+  ${(p.syarat||[]).length?`<h4>Ketentuan</h4><ul class="syr">${li(p.syarat)}</ul>`:''}</div>
+  <div class="pa"><button type="button" class="btn" id="pc">Tutup</button><button type="button" class="btn p" id="pp">Pilih paket ini</button></div>`;
+  $('#poster').showModal();$('#pc').onclick=()=>$('#poster').close();
+  $('#pp').onclick=()=>{document.querySelector('input[name=paket][value="'+p.id+'"]').checked=true;$('#poster').close()};
+}
+$('#pk').addEventListener('click',e=>{const l=e.target.closest('label');if(!l||e.target.tagName==='INPUT')return;openPoster(C.packages[l.dataset.i])});
+$('#pk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();openPoster(C.packages[e.target.closest('label').dataset.i])}});
+$('#poster').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   if(d.website)return; // jebakan spam
