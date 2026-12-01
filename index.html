@@ -25,6 +25,9 @@
 .syr li{font-size:13px;color:var(--mut);padding-left:16px}.syr li:before{content:"\2022";position:absolute;left:4px}
 .pa{display:flex;gap:10px;justify-content:flex-end;padding:14px 26px;border-top:1px solid var(--line)}
 @media(max-width:520px){.mz1{width:150px;height:150px}.mz2{width:140px;height:140px}.meta{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chip{position:relative}.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:9px 18px;border:2px solid var(--line);border-radius:99px;font-weight:600;cursor:pointer}
+.chip:has(input:checked) span{border-color:var(--blue);background:var(--soft);color:var(--blue)}.chip:has(input:focus-visible) span{outline:3px solid #93c5fd}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mz" viewBox="0 0 100 100"><rect x="2" y="2" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="2" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="2" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="2" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="2" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="2" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="18" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="18" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="18" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="18" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="18" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="18" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="34" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="34" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="34" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="34" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="34" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="34" y="82" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="50" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="50" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="50" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="50" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="50" y="66" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="50" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="66" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="66" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="66" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="66" y="50" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="66" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="66" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="82" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="82" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="82" y="34" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="82" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="82" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="82" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><g transform="rotate(45 50 50)"><rect x="27.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="27.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="27.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="27.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="39.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="51.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="63.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/></g></symbol></defs></svg>
 <header class="hero">
@@ -33,8 +36,10 @@
 </header>
 <div class="wrap"><div class="card">
 <form id="f">
-  <h3 style="margin-bottom:12px">Pilih paket <small style="font-weight:500;color:#6b7280">(klik untuk lihat detail)</small></h3>
-  <div class="pk" id="pk"></div>
+  <h3 style="margin-bottom:10px">1. Pilih kota acara</h3><div class="chips" id="kt"></div>
+  <h3 style="margin-bottom:10px">2. Pilih jenis permintaan</h3><div class="chips" id="jn"></div>
+  <div id="pkwrap" class="hide"><h3 style="margin-bottom:12px">3. Pilih paket <small style="font-weight:500;color:#6b7280">(klik untuk lihat detail)</small></h3><div class="pk" id="pk"></div><p id="perr" style="color:#dc2626"></p></div>
+  <div id="rest" class="hide">
   
   <h3 style="margin:8px 0 12px">Data pemesan</h3>
   <div class="row2">
@@ -45,18 +50,18 @@
   </div>
   <h3 style="margin:8px 0 12px">Detail acara</h3>
   <div class="row2">
-    <label class="f">Jenis acara<select name="jenis_event" id="je" required></select></label>
+    
     <label class="f">Jumlah tamu (perkiraan)<input name="jumlah_tamu" type="number" min="1"></label>
     <label class="f">Tanggal acara<input name="tanggal_event" id="tgl" type="date" required></label>
     <label class="f">Jam mulai<input name="waktu" type="time" required></label>
     <label class="f">Nama tempat / venue<input name="lokasi" required></label>
-    <label class="f">Kota<input name="kota" required></label>
+    
   </div>
   <label class="f">Catatan tambahan (tema, dress code, susunan acara)<textarea name="catatan" rows="3"></textarea></label>
   <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <p id="err" style="color:#dc2626;margin-bottom:10px"></p>
   <button class="btn p" style="width:100%;padding:13px" id="go">Kirim pesanan</button>
-</form>
+</div></form>
 <div id="done" class="ok hide"><h2>Terima kasih, pesanan terkirim</h2>
 <p style="color:#6b7280;margin-bottom:16px">Kami akan menghubungi kamu lewat WhatsApp untuk konfirmasi dan pembayaran DP.</p>
 <a class="btn p" id="wa" target="_blank" rel="noopener">Chat WhatsApp sekarang</a></div>
@@ -69,30 +74,38 @@ const C=APP_CONFIG,$=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
 $('#brand').textContent=C.brand;$('#tag').textContent=C.tagline;
-$('#pk').innerHTML=C.packages.map((p,i)=>`<label data-i="${i}">${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}<input type="radio" name="paket" value="${esc(p.id)}" ${i==1?'checked':''}><b>${esc(p.name)}</b><strong>${rp(p.price)}</strong><small>${esc(p.desc)}</small><em>Lihat detail &rsaquo;</em></label>`).join('');
-$('#je').innerHTML=C.eventTypes.map(t=>`<option>${esc(t)}</option>`).join('');
+let allP=[],cur=[];const ready=DB.packages().then(a=>allP=a).catch(()=>{$('#perr').textContent='Gagal memuat paket. Muat ulang halaman.'});
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const chips=(n,a)=>a.map(v=>`<label class="chip"><input type="radio" name="${n}" value="${esc(v)}" required><span>${esc(v)}</span></label>`).join('');
+$('#kt').innerHTML=chips('kota',DB.cities);$('#jn').innerHTML=chips('jenis',DB.jenis);
+async function showPk(){const k=document.querySelector('input[name=kota]:checked'),j=document.querySelector('input[name=jenis]:checked');if(!k||!j)return;await ready;
+  cur=allP.filter(p=>p.kota===k.value&&p.jenis===j.value&&p.aktif!==false).sort((a,b)=>a.urutan-b.urutan);
+  $('#pkwrap').classList.remove('hide');$('#rest').classList.add('hide');
+  $('#pk').innerHTML=cur.map((p,i)=>`<label data-i="${i}">${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}<input type="radio" name="paket" value="${esc(p.id)}" required><b>${esc(p.nama)}</b><strong>${rp(p.harga)}</strong><small>${esc(p.deskripsi)}</small><em>Lihat detail &rsaquo;</em></label>`).join('')||'<p style="color:#6b7280">Paket untuk pilihan ini belum tersedia. Silakan hubungi kami lewat WhatsApp.</p>';}
+['kt','jn'].forEach(i=>$('#'+i).addEventListener('change',showPk));
+$('#pk').addEventListener('change',()=>$('#rest').classList.remove('hide'));
 $('#tgl').min=new Date().toLocaleDateString('sv-SE');
 function openPoster(p){
-  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-  $('#pcont').innerHTML=`<div class="ph"><svg class="mz" aria-hidden="true"><use href="#mz" width="100%" height="100%"/></svg><h2>${esc(p.name)}</h2><div class="pr">${rp(p.price)}</div></div>
+  const li=t=>lines(t).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#pcont').innerHTML=`<div class="ph"><svg class="mz" aria-hidden="true"><use href="#mz" width="100%" height="100%"/></svg><h2>${esc(p.nama)}</h2><div class="pr">${rp(p.harga)}</div></div>
   <div class="pb">${p.durasi||p.cocok?`<div class="meta">${p.durasi?`<div><b>Durasi</b>${esc(p.durasi)}</div>`:''}${p.cocok?`<div><b>Cocok untuk</b>${esc(p.cocok)}</div>`:''}</div>`:''}
-  <h4>Yang kamu dapatkan</h4><ul class="chk">${li(p.isi||[p.desc])}</ul>
-  ${(p.bonus||[]).length?`<h4>Bonus</h4><ul class="star">${li(p.bonus)}</ul>`:''}
-  ${(p.syarat||[]).length?`<h4>Ketentuan</h4><ul class="syr">${li(p.syarat)}</ul>`:''}</div>
+  <h4>Yang kamu dapatkan</h4><ul class="chk">${li(p.isi||p.deskripsi)}</ul>
+  ${lines(p.bonus).length?`<h4>Bonus</h4><ul class="star">${li(p.bonus)}</ul>`:''}
+  ${lines(p.syarat).length?`<h4>Ketentuan</h4><ul class="syr">${li(p.syarat)}</ul>`:''}</div>
   <div class="pa"><button type="button" class="btn" id="pc">Tutup</button><button type="button" class="btn p" id="pp">Pilih paket ini</button></div>`;
   $('#poster').showModal();$('#pc').onclick=()=>$('#poster').close();
-  $('#pp').onclick=()=>{document.querySelector('input[name=paket][value="'+p.id+'"]').checked=true;$('#poster').close()};
+  $('#pp').onclick=()=>{document.querySelector('input[name=paket][value="'+p.id+'"]').checked=true;$('#rest').classList.remove('hide');$('#poster').close()};
 }
-$('#pk').addEventListener('click',e=>{const l=e.target.closest('label');if(!l||e.target.tagName==='INPUT')return;openPoster(C.packages[l.dataset.i])});
-$('#pk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();openPoster(C.packages[e.target.closest('label').dataset.i])}});
+$('#pk').addEventListener('click',e=>{const l=e.target.closest('label');if(!l||e.target.tagName==='INPUT')return;openPoster(cur[l.dataset.i])});
+$('#pk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();openPoster(cur[e.target.closest('label').dataset.i])}});
 $('#poster').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   if(d.website)return; // jebakan spam
-  const p=C.packages.find(x=>x.id===d.paket);
-  const o={nama:d.nama.trim(),whatsapp:d.whatsapp.trim(),email:d.email.trim(),instansi:d.instansi.trim(),jenis_event:d.jenis_event,
-    tanggal_event:d.tanggal_event,waktu:d.waktu,lokasi:d.lokasi.trim(),kota:d.kota.trim(),jumlah_tamu:+d.jumlah_tamu||null,
-    paket:p.name,harga:p.price,dp:0,status:'Baru',catatan:d.catatan.trim()};
+  const p=cur.find(x=>x.id===d.paket);if(!p){$('#err').textContent='Pilih paket terlebih dahulu.';return}
+  const o={nama:d.nama.trim(),whatsapp:d.whatsapp.trim(),email:d.email.trim(),instansi:d.instansi.trim(),jenis_event:d.jenis,
+    tanggal_event:d.tanggal_event,waktu:d.waktu,lokasi:d.lokasi.trim(),kota:d.kota,jumlah_tamu:+d.jumlah_tamu||null,
+    paket:p.nama,harga:p.harga,dp:0,status:'Baru',catatan:d.catatan.trim()};
   $('#go').disabled=true;$('#err').textContent='';
   try{await DB.add(o);
     const msg=`Halo ${C.brand}, saya ${o.nama}. Saya baru mengisi form booking ${o.paket} untuk acara ${o.jenis_event} tanggal ${o.tanggal_event} di ${o.lokasi}, ${o.kota}.`;
