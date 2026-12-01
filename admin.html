@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard Admin</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><style>.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.kg .card{border:1px solid var(--line);box-shadow:none}.kg label.f{margin-bottom:10px;font-size:13px}@media(max-width:1100px){.kg{grid-template-columns:1fr}}</style></head><body>
 
 <div id="login" class="login hide"><form class="card" id="lf">
   <h3 style="margin-bottom:4px">Masuk Admin</h3><p style="color:#6b7280;margin-bottom:16px" id="lnote"></p>
@@ -19,7 +19,8 @@
     <a href="#dashboard" data-v="dashboard">Dashboard</a>
     <a href="#booking" data-v="booking">Daftar Booking</a>
     <a href="#kalender" data-v="kalender">Jadwal Event</a>
-    <a href="#paket" data-v="paket">Paket & Pendapatan</a>
+    <a href="#kelola" data-v="kelola">Kelola Paket</a>
+    <a href="#paket" data-v="paket">Pendapatan per Paket</a>
     <small style="margin-top:18px">LAINNYA</small>
     <a href="index.html" target="_blank">Lihat Form Pelanggan</a>
     <a href="#" class="out" id="out">Keluar (Logout)</a></nav>
@@ -48,12 +49,17 @@
   <section id="v-booking" class="hide"><div class="card">
     <div class="head"><h3>Daftar Booking</h3><button class="btn" id="csv">Unduh CSV</button></div>
     <div class="tools" style="margin-top:14px"><input id="q" placeholder="Cari nama, lokasi, kota, instansi..." aria-label="Cari">
-      <select id="fs"><option value="">Semua status</option></select><select id="fp"><option value="">Semua paket</option></select></div>
+      <select id="fs"><option value="">Semua status</option></select><select id="fk"><option value="">Semua kota</option></select><select id="fp"><option value="">Semua paket</option></select></div>
     <div class="tw"><table><thead><tr><th>Pelanggan</th><th>Acara</th><th>Lokasi</th><th>Paket</th><th>Transaksi</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
   </div></section>
 
   <section id="v-kalender" class="hide"><div class="card"><div class="head"><h3>Jadwal Event</h3></div><div id="cal"></div></div></section>
-  <section id="v-paket" class="hide"><div class="grid4" style="grid-template-columns:repeat(3,1fr)" id="pk"></div>
+  <section id="v-kelola" class="hide"><div class="card">
+  <div class="head"><h3>Kelola Paket</h3><button class="btn" id="kcopy">Salin ke kota lain</button></div>
+  <div class="tools" style="margin-top:14px"><select id="kk" aria-label="Kota"></select><select id="kj" aria-label="Permintaan"></select></div>
+  <p style="color:#6b7280;margin-bottom:14px">Ubah nama, harga, dan isi paket di sini, lalu klik Simpan. Perubahan langsung tampil di form pelanggan.</p>
+  <div id="kg" class="kg"></div></div></section>
+  <section id="v-paket" class="hide"><div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))" id="pk"></div>
     <div class="card"><div class="head"><h3>Pendapatan per Bulan</h3></div><div id="mon"></div></div></section>
 </main></div>
 
@@ -67,11 +73,11 @@ const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maxim
 const tgl=d=>d?new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
 const badge=s=>`<span class="b ${esc(s).replace(/\s/g,'').toLowerCase()}">${esc(s)}</span>`;
 const wa=n=>'https://wa.me/'+String(n||'').replace(/\D/g,'').replace(/^0/,'62');
-let rows=[];
+let rows=[],pkgs=[],kInit=false;
 
 $('#wb').textContent=C.brand;$('#wt').textContent=C.tagline;$('#bn').textContent=C.brand.toUpperCase();$('#bt').textContent='Dashboard booking · '+C.tagline;
 $('#fs').innerHTML+=STATUS.map(s=>`<option>${s}</option>`).join('');
-$('#fp').innerHTML+=C.packages.map(p=>`<option>${esc(p.name)}</option>`).join('');
+$('#fk').innerHTML+=DB.cities.map(k=>`<option>${esc(k)}</option>`).join('');
 $('#lnote').textContent=DB.demo?'Mode demo: isi email dan sandi apa saja.':'Gunakan akun admin dari Supabase.';
 if(DB.demo)$('#demo').classList.remove('hide');
 
@@ -85,14 +91,14 @@ $('#out').onclick=async e=>{e.preventDefault();await DB.logout();boot()};
 $('#rf').onclick=load;setInterval(()=>{if(!$('#app').classList.contains('hide'))load()},30000);
 
 function route(){const v=(location.hash||'#dashboard').slice(1);
-  ['dashboard','booking','kalender','paket'].forEach(k=>{$('#v-'+k).classList.toggle('hide',k!==v);});
-  document.querySelectorAll('.nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
+  ['dashboard','booking','kalender','kelola','paket'].forEach(k=>{$('#v-'+k).classList.toggle('hide',k!==v);});
+  document.querySelectorAll('.nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='kelola'&&kInit)renderKelola();}
 addEventListener('hashchange',route);
 
 async function load(){
-  try{rows=await DB.list();}catch(e){console.error(e);return}
+  try{rows=await DB.list();pkgs=await DB.packages();}catch(e){console.error(e);return}
   $('#upd').textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-  render();
+  render();if(!kInit){kInit=true;renderKelola()}
 }
 function render(){
   const act=rows.filter(r=>r.status!=='Dibatalkan'),total=act.reduce((a,r)=>a+ +r.harga||0,0),paid=act.reduce((a,r)=>a+ +r.dp||0,0);
@@ -104,10 +110,12 @@ function render(){
   const item=(r,right)=>`<div class="item"><div class="av">${esc((r.nama||'?')[0].toUpperCase())}</div><div class="t"><b>${esc(r.nama)}</b><small>${esc(r.jenis_event)} · ${esc(r.kota)} · ${tgl(r.tanggal_event)}</small></div>${right}</div>`;
   $('#recent').innerHTML=rows.slice(0,5).map(r=>item(r,badge(r.status)+' <span class="b">'+rp(r.harga)+'</span>')).join('')||'<p class="empty">Belum ada booking. Bagikan link form ke pelanggan.</p>';
   $('#soon').innerHTML=up.slice(0,4).map(r=>`<div class="item"><div class="t"><b>${tgl(r.tanggal_event)} · ${esc(r.waktu)}</b><small>${esc(r.lokasi)}, ${esc(r.kota)}<br>${esc(r.nama)}</small></div></div>`).join('')||'<p class="empty">Tidak ada event mendatang.</p>';
-  const pc=C.packages.map(p=>({...p,n:act.filter(r=>r.paket===p.name).length,sum:act.filter(r=>r.paket===p.name).reduce((a,r)=>a+ +r.harga||0,0)}));
+  const grp={};act.forEach(r=>{const k=r.paket||'-';(grp[k]=grp[k]||{n:0,sum:0}).n++;grp[k].sum+=+r.harga||0});
+  const pc=Object.entries(grp).map(([name,v])=>({name,...v})).sort((x,y)=>y.n-x.n);
+  const fpv=$('#fp').value;$('#fp').innerHTML='<option value="">Semua paket</option>'+[...new Set(rows.map(r=>r.paket).filter(Boolean))].map(n=>`<option>${esc(n)}</option>`).join('');$('#fp').value=fpv;
   const mx=Math.max(1,...pc.map(p=>p.n));
-  $('#pkmini').innerHTML=pc.map(p=>`<div style="margin:10px 0"><b>${esc(p.name)}</b> <small style="color:#6b7280">· ${p.n} booking</small><div class="bar"><i style="width:${p.n/mx*100}%"></i></div></div>`).join('');
-  $('#pk').innerHTML=pc.map(p=>`<div class="card stat"><span>${esc(p.name)} · ${rp(p.price)}</span><strong>${p.n} booking</strong><em>Total ${rp(p.sum)}</em></div>`).join('');
+  $('#pkmini').innerHTML=pc.slice(0,5).map(p=>`<div style="margin:10px 0"><b>${esc(p.name)}</b> <small style="color:#6b7280">· ${p.n} booking</small><div class="bar"><i style="width:${p.n/mx*100}%"></i></div></div>`).join('');
+  $('#pk').innerHTML=pc.map(p=>`<div class="card stat"><span>${esc(p.name)}</span><strong>${p.n} booking</strong><em>Total ${rp(p.sum)}</em></div>`).join('');
   const mo={};act.forEach(r=>{const k=(r.tanggal_event||'').slice(0,7);if(k)mo[k]=(mo[k]||0)+(+r.harga||0)});
   const ks=Object.keys(mo).sort(),mm=Math.max(1,...ks.map(k=>mo[k]));
   $('#mon').innerHTML=ks.map(k=>`<div style="margin:12px 0"><b>${new Date(k+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b> <small style="color:#6b7280">· ${rp(mo[k])}</small><div class="bar"><i style="width:${mo[k]/mm*100}%"></i></div></div>`).join('')||'<p class="empty">Belum ada data.</p>';
@@ -115,14 +123,14 @@ function render(){
   table();
 }
 function table(){
-  const q=$('#q').value.toLowerCase(),fs=$('#fs').value,fp=$('#fp').value;
-  const l=rows.filter(r=>(!fs||r.status===fs)&&(!fp||r.paket===fp)&&[r.nama,r.lokasi,r.kota,r.instansi,r.jenis_event].join(' ').toLowerCase().includes(q));
+  const q=$('#q').value.toLowerCase(),fs=$('#fs').value,fp=$('#fp').value,fk=$('#fk').value;
+  const l=rows.filter(r=>(!fs||r.status===fs)&&(!fp||r.paket===fp)&&(!fk||r.kota===fk)&&[r.nama,r.lokasi,r.kota,r.instansi,r.jenis_event].join(' ').toLowerCase().includes(q));
   $('#tb').innerHTML=l.map(r=>`<tr><td><b>${esc(r.nama)}</b><small>${esc(r.instansi)||esc(r.whatsapp)}</small></td>
   <td>${esc(r.jenis_event)}<small>${tgl(r.tanggal_event)} · ${esc(r.waktu)}</small></td><td>${esc(r.lokasi)}<small>${esc(r.kota)}</small></td>
   <td>${esc(r.paket)}</td><td><b>${rp(r.harga)}</b><small>Dibayar ${rp(r.dp)}</small></td><td>${badge(r.status)}</td>
   <td><button class="btn" data-id="${esc(r.id)}">Detail</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data yang cocok.</td></tr>';
 }
-['q','fs','fp'].forEach(i=>$('#'+i).addEventListener('input',table));
+['q','fs','fp','fk'].forEach(i=>$('#'+i).addEventListener('input',table));
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)openDlg(b.dataset.id)});
 
 function openDlg(id){
@@ -147,5 +155,21 @@ $('#csv').onclick=()=>{
   const t=[h.join(',')].concat(rows.map(r=>h.map(k=>c(r[k])).join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='booking.csv';a.click();
 };
+const FIELDS=[['nama','Nama paket','text'],['harga','Harga (Rp)','number'],['badge','Label (opsional, mis. Paling Diminati)','text'],['deskripsi','Deskripsi singkat (tampil di kartu)','text'],['durasi','Durasi','text'],['cocok','Cocok untuk','text'],['isi','Isi paket (1 baris = 1 poin)','area'],['bonus','Bonus (1 baris = 1 poin)','area'],['syarat','Ketentuan (1 baris = 1 poin)','area']];
+function renderKelola(){
+  if(!$('#kk').options.length){$('#kk').innerHTML=DB.cities.map(k=>`<option>${esc(k)}</option>`).join('');$('#kj').innerHTML=DB.jenis.map(k=>`<option>${esc(k)}</option>`).join('')}
+  const k=$('#kk').value,j=$('#kj').value;
+  $('#kg').innerHTML=[1,2,3].map(n=>{const p=pkgs.find(x=>x.kota===k&&x.jenis===j&&x.urutan===n)||{aktif:true};
+    return `<div class="card" data-n="${n}"><h3 style="margin-bottom:12px">Paket ${n}</h3>`+FIELDS.map(([f,l,t])=>`<label class="f">${l}${t==='area'?`<textarea data-f="${f}" rows="4">${esc(p[f])}</textarea>`:`<input data-f="${f}" type="${t}" value="${esc(p[f])}">`}</label>`).join('')+`<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-f="aktif" ${p.aktif!==false?'checked':''} style="width:auto;margin:0"> Tampilkan ke pelanggan</label><button class="btn p" data-save="${n}" style="width:100%">Simpan Paket ${n}</button></div>`}).join('');
+}
+function readCard(n){const c=document.querySelector(`#kg [data-n="${n}"]`),o={kota:$('#kk').value,jenis:$('#kj').value,urutan:n};
+  c.querySelectorAll('[data-f]').forEach(e=>{const f=e.dataset.f;o[f]=f==='aktif'?e.checked:f==='harga'?(+e.value||0):e.value.trim()});return o}
+$('#kg').addEventListener('click',async e=>{const b=e.target.closest('[data-save]');if(!b)return;const o=readCard(+b.dataset.save);
+  if(!o.nama){alert('Nama paket wajib diisi.');return}
+  try{await DB.savePackage(o);pkgs=await DB.packages();b.textContent='Tersimpan';setTimeout(()=>b.textContent='Simpan Paket '+b.dataset.save,1500)}catch(x){alert('Gagal menyimpan: '+(x.message||x))}});
+['kk','kj'].forEach(i=>$('#'+i).addEventListener('change',renderKelola));
+$('#kcopy').onclick=async()=>{const k=$('#kk').value,j=$('#kj').value;
+  if(!confirm(`Salin 3 paket ${j} yang tampil di layar (kota ${k}) ke kota lainnya? Paket ${j} di kota lain akan ditimpa.`))return;
+  try{for(const c of DB.cities.filter(x=>x!==k))for(const n of [1,2,3]){const o=readCard(n);o.kota=c;if(o.nama)await DB.savePackage(o)}pkgs=await DB.packages();alert('Selesai disalin.')}catch(x){alert('Gagal: '+(x.message||x))}};
 boot();
 </script></body></html>
