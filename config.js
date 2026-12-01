@@ -1,9 +1,9 @@
 // ====== PENGATURAN UTAMA — edit file ini saja untuk mengubah isi web ======
 window.APP_CONFIG = {
-  brand: "Nama Kamu",                         // nama kamu / brand
-  tagline: "MC Profesional & Pemateri Public Speaking",
+  brand: "VOICE PROJECT",                         // nama kamu / brand
+  tagline: "MC & Host Professional",
   whatsapp: "6281234567890",                  // nomor WA tanpa + dan tanpa 0 di depan
-  instagram: "@usernamekamu",
+  instagram: "@s.enjell28",
 
   // Isi dari Supabase (Project Settings > API). Kosong = mode demo (data hanya di browser ini)
   supabaseUrl: "https://wnjcfsenuabhepxpeglr.supabase.co",
