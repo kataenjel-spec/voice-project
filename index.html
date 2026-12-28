@@ -28,6 +28,18 @@
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chip{position:relative}.chip input{position:absolute;opacity:0}
 .chip span{display:block;padding:9px 18px;border:2px solid var(--line);border-radius:99px;font-weight:600;cursor:pointer}
 .chip:has(input:checked) span{border-color:var(--blue);background:var(--soft);color:var(--blue)}.chip:has(input:focus-visible) span{outline:3px solid #93c5fd}
+.sukses{border:0;border-radius:24px;padding:34px 40px 26px;width:min(320px,90vw);text-align:center;box-shadow:0 24px 70px rgba(30,58,138,.35)}
+.sukses::backdrop{background:rgba(15,23,42,.55)}
+.sukses[open]{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.sukses h2{font-size:22px;font-weight:800;color:#1e1b4b;margin:14px 0 8px}
+.sukses a{font-size:13px;color:var(--blue);font-weight:600}
+.sukses .x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:26px;color:#9ca3af;cursor:pointer}
+.ck{width:84px;height:84px;display:block;margin:0 auto}
+.ck circle{fill:#dcfce7;stroke:#16a34a;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:dr .6s .15s ease-out forwards}
+.ck path{fill:none;stroke:#16a34a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .4s .65s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ck circle,.ck path{stroke-dashoffset:0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mz" viewBox="0 0 100 100"><rect x="2" y="2" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="2" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="2" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="2" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="2" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="2" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="18" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="18" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="18" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="18" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="18" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="18" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="34" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="34" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="34" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="34" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="34" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="34" y="82" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="50" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="50" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="50" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="50" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="50" y="66" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="50" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="66" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="66" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.14"/><rect x="66" y="34" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="66" y="50" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="66" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="66" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="82" y="2" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><rect x="82" y="18" width="14" height="14" rx="2" fill="#fff" opacity="0.32"/><rect x="82" y="34" width="14" height="14" rx="2" fill="#fbbf24" opacity="0.55"/><rect x="82" y="50" width="14" height="14" rx="2" fill="#fff" opacity="0.45"/><rect x="82" y="66" width="14" height="14" rx="2" fill="#fff" opacity="0.22"/><rect x="82" y="82" width="14" height="14" rx="2" fill="#fff" opacity="0.06"/><g transform="rotate(45 50 50)"><rect x="27.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="27.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="27.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="27.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="39.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="39.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="51.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="51.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="27.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="39.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/><rect x="63.5" y="51.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.4"/><rect x="63.5" y="63.5" width="9" height="9" rx="1.5" fill="#fff" opacity="0.2"/></g></symbol></defs></svg>
 <header class="hero">
@@ -66,6 +78,7 @@
 <p style="color:#6b7280;margin-bottom:16px">Kami akan menghubungi kamu lewat WhatsApp untuk konfirmasi dan pembayaran DP.</p>
 <a class="btn p" id="wa" target="_blank" rel="noopener">Chat WhatsApp sekarang</a></div>
 </div></div>
+<dialog id="sukses" class="sukses" onclick="if(event.target===this)this.close()"><button type="button" class="x" onclick="this.closest('dialog').close()" aria-label="Tutup">&times;</button><svg class="ck" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><h2>Pesanan Sukses !</h2><a id="sw" target="_blank" rel="noopener">Hubungi sekarang</a></dialog>
 <dialog id="poster" class="poster"><div id="pcont" style="display:flex;flex-direction:column;min-height:0;max-height:92vh"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="db.js"></script>
@@ -108,9 +121,9 @@ $('#f').addEventListener('submit',async e=>{
     paket:p.nama,harga:p.harga,dp:0,status:'Baru',catatan:d.catatan.trim()};
   $('#go').disabled=true;$('#err').textContent='';
   try{await DB.add(o);
-    const msg=`Halo ${C.brand}, saya ${o.nama}. Saya baru mengisi form booking ${o.paket} untuk acara ${o.jenis_event} tanggal ${o.tanggal_event} di ${o.lokasi}, ${o.kota}.`;
+    const msg=`Halo kak, saya ${o.nama}. Saya baru memesan ${o.paket}. Apakah tanggalnya masih tersedia?`;
     $('#wa').href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
-    $('#f').classList.add('hide');$('#done').classList.remove('hide');scrollTo(0,0);
+    $('#f').classList.add('hide');$('#done').classList.remove('hide');scrollTo(0,0);$('#sw').href=$('#wa').href;$('#sukses').showModal();
   }catch(x){$('#err').textContent='Gagal mengirim. Coba lagi atau hubungi lewat WhatsApp.';$('#go').disabled=false;console.error(x)}
 });
 </script></body></html>
