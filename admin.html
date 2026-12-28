@@ -75,7 +75,7 @@ const badge=s=>`<span class="b ${esc(s).replace(/\s/g,'').toLowerCase()}">${esc(
 const wa=n=>'https://wa.me/'+String(n||'').replace(/\D/g,'').replace(/^0/,'62');
 let rows=[],pkgs=[],kInit=false;
 
-$('#wb').textContent=C.brand;$('#wt').textContent=C.tagline;$('#bn').textContent=C.brand.toUpperCase();$('#bt').textContent='Dashboard booking · '+C.tagline;
+$('#wb').textContent=C.brand;$('#bn').textContent=C.brand.toUpperCase();$('#bt').textContent='Dashboard booking · '+C.tagline;
 $('#fs').innerHTML+=STATUS.map(s=>`<option>${s}</option>`).join('');
 $('#fk').innerHTML+=DB.cities.map(k=>`<option>${esc(k)}</option>`).join('');
 $('#lnote').textContent=DB.demo?'Mode demo: isi email dan sandi apa saja.':'Gunakan akun admin dari Supabase.';
