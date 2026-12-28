@@ -7,7 +7,7 @@
 <div id="login" class="login hide"><form class="card" id="lf">
   <h3 style="margin-bottom:4px">Masuk Admin</h3><p style="color:#6b7280;margin-bottom:16px" id="lnote"></p>
   <label class="f">Email<input name="e" type="email" autocomplete="username"></label>
-  <label class="f">Kata sandi<input name="p" type="password" autocomplete="current-password"></label>
+  <label class="f">Kata sandi<span style="position:relative;display:block;margin-top:6px"><input name="p" id="pw" type="password" autocomplete="current-password" style="padding-right:96px"><button type="button" id="pwt" class="btn" style="position:absolute;right:6px;top:7px;padding:4px 12px;font-size:13px">Lihat</button></span></label>
   <p id="lerr" style="color:#dc2626;margin-bottom:10px"></p>
   <button class="btn p" style="width:100%">Masuk</button></form></div>
 
@@ -88,7 +88,7 @@ async function boot(){
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
   try{await DB.login(f.e.value,f.p.value);boot()}catch(x){$('#lerr').textContent='Email atau sandi salah.'}});
 $('#out').onclick=async e=>{e.preventDefault();await DB.logout();boot()};
-$('#rf').onclick=load;setInterval(()=>{if(!$('#app').classList.contains('hide'))load()},30000);
+$('#pwt').onclick=()=>{const i=$('#pw'),h=i.type==='password';i.type=h?'text':'password';$('#pwt').textContent=h?'Sembunyi':'Lihat'};$('#rf').onclick=load;setInterval(()=>{if(!$('#app').classList.contains('hide'))load()},30000);
 
 function route(){const v=(location.hash||'#dashboard').slice(1);
   ['dashboard','booking','kalender','kelola','paket'].forEach(k=>{$('#v-'+k).classList.toggle('hide',k!==v);});
